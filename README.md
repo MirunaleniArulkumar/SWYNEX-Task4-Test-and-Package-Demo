@@ -1,60 +1,83 @@
-# FieldEase – Task 4: Test and Package Demo
+# FieldEase — SWYNEX Internship Task 4
 
-## 1. Project Overview
-FieldEase is a simulated field service booking application developed as part of the SWYNEX App Development Internship.
+FieldEase is a browser-based service booking demo prepared for the SWYNEX App Development Internship. This task packages the existing application, synthetic booking data, validation results, and screenshots in a clear project structure. The records are fictional practice data and are not customer information.
 
-Task 4 focuses on testing booking functionality, validating user inputs, checking duplicate booking prevention, and verifying offline access to locally stored data.
+## Technologies
 
-All records used in this project are synthetic practice data.
+- HTML, CSS, and vanilla JavaScript
+- JSON for the application's initial booking data
+- CSV for sample data, field documentation, and validation records
+- Browser LocalStorage for bookings created in the application
 
-## 2. Technologies Used
-- HTML
-- CSS
-- JavaScript
-- Browser LocalStorage
-- JSON
-- CSV
-- Visual Studio Code
-- Live Server
+## Project structure
 
-## 3. Input Files
-- practice-data.csv – Original 24 synthetic booking records.
-- data-dictionary.csv – Field names and descriptions.
-- validation-template.csv – Initial testing template.
+```text
+.
+├── index.html
+├── style.css
+├── script.js
+├── README.md
+├── input/
+│   ├── practice-data.csv
+│   ├── data-dictionary.csv
+│   └── validation-template.csv
+├── output/
+│   ├── booking-data.json
+│   └── validation-results.csv
+└── evidence/
+    ├── booking-created.png
+    ├── booking-details.png
+    ├── dashboard.png
+    └── validation-tests/
+        ├── test-01-normal.png
+        ├── test-02-missing-input.png
+        ├── test-03-duplicate-booking.png
+        └── test-04-offline-mode.png
+```
 
-## 4. Testing Performed
+## Input and output files
 
-| Test ID | Test Case | Result |
+| File | Description |
+|---|---|
+| `input/practice-data.csv` | 24 synthetic booking records for practice and reference. |
+| `input/data-dictionary.csv` | Names, examples, and meanings of the booking fields. |
+| `input/validation-template.csv` | Header-only template for recording validation tests; no extra test results have been added. |
+| `output/booking-data.json` | Initial booking records loaded by `script.js` from `./output/booking-data.json`. |
+| `output/validation-results.csv` | The four completed validation results and links to their screenshots in `evidence/validation-tests/`. |
+
+Bookings created while using the app are stored separately in browser LocalStorage under `fieldEaseBookings`; they do not modify the JSON file.
+
+## Completed validation tests
+
+| Test | Scenario | Result |
 |---|---|---|
-| T01 | Normal Booking | PASS |
-| T02 | Missing Input | PASS |
-| T03 | Duplicate Booking | PASS |
-| T04 | Offline Mode | PASS |
+| T01 | Normal booking creation and persistence after refresh | PASS |
+| T02 | Required input missing | PASS |
+| T03 | Duplicate active technician and time-slot booking | PASS |
+| T04 | Existing browser session used in offline mode | PASS |
 
-## 5. Test Results
-- T01: Verified successful booking creation and persistence after refreshing.
-- T02: Verified that incomplete booking details are rejected.
-- T03: Verified that duplicate technician and time-slot combinations are rejected.
-- T04: Verified dashboard loading and access to locally stored bookings during an offline browser session.
+The recorded observations and associated screenshots are in `output/validation-results.csv` and `evidence/validation-tests/`. Offline testing was performed in an existing browser session; fresh uncached offline access was not verified.
 
-## 6. Assumptions
-- All booking records are fictional.
-- LocalStorage is used for browser-side booking persistence.
-- A technician cannot have multiple active bookings for the same time slot.
-- Closed bookings are treated as inactive for duplicate validation.
+## Assumptions
 
-## 7. Limitations
-- The application uses browser LocalStorage rather than a production database.
-- Offline verification was performed in the existing browser session.
-- No real customer information or production systems were used.
+- All booking data and identifiers are fictional.
+- Browser LocalStorage retains bookings created by the user in that browser.
+- Active `pending` or `open` bookings occupy a technician's time slot; `closed` bookings do not.
+- The JSON file provides the initial booking list, while the CSV files are project inputs and documentation.
 
-## 8. Evidence
-Screenshots of all four validation tests are available in the evidence folder.
+## Limitations
 
-## 9. How to Run
-1. Open the project folder in Visual Studio Code.
-2. Launch index.html using Live Server.
-3. Test booking creation and validation through the browser.
+- This is a front-end demonstration with no server-side API, authentication, or production database.
+- Locally created bookings are browser-specific and are not synchronized between devices.
+- Offline behavior was only checked in the existing browser session. Fresh uncached offline access was not verified.
+- The app loads its JSON with `fetch`, so it should be served locally rather than opened directly from the filesystem.
 
-## 10. Conclusion
-The FieldEase application was tested using synthetic booking records. Normal booking creation, missing-input validation, duplicate booking prevention, and offline access were evaluated and documented.
+## Run the application
+
+1. Open the project folder in an editor such as Visual Studio Code.
+2. Start a local web server for the project (for example, the Live Server extension).
+3. Open the server URL for `index.html` in a browser.
+
+## Conclusion
+
+The existing FieldEase application and its supporting data and evidence are organized for review. The project includes the four recorded validation outcomes without adding new test results, and documents the scope and limits of the offline check.

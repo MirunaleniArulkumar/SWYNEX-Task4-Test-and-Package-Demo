@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal booking,"Booking created successfully and remains after refresh","Booking created successfully, appeared on dashboard and remained after refresh",PASS,../evidence/validation-tests/test-01-normal.png
+T02,Missing input,"Application rejects incomplete booking","Browser displayed Please select an item in the list and prevented submission",PASS,../evidence/validation-tests/test-02-missing-input.png
+T03,Duplicate booking,"Duplicate technician and slot combination rejected","Application displayed active booking conflict alert and rejected duplicate",PASS,../evidence/validation-tests/test-03-duplicate-booking.png
+T04,Offline mode,"Dashboard and locally stored bookings remain accessible offline","Dashboard loaded and existing bookings remained visible while offline",PASS,../evidence/validation-tests/test-04-offline-mode.png
